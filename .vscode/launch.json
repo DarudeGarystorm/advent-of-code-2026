@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day number",
+      "default": "2"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Debug Advent of Code test",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--test",
+        "${workspaceFolder}/src/tests/${input:day}.test.ts"
+      ],
+      "cwd": "${workspaceFolder}",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ]
+}
