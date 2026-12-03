@@ -4,8 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/test.ts",
-    "test:all": "node --test"
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
