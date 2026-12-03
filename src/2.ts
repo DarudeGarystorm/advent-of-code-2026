@@ -23,7 +23,18 @@ export function solve2(program: string): number {
   return l;
 }
 
+export function part2(program: string): number {
+  const order = 'rvbgyo';
+
+  return solve2(program
+    .split('')
+    .toSorted((a, b) => order.indexOf(a) - order.indexOf(b))
+    .join('')
+  );
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const program = process.argv[2] ?? await loadString('2');
   console.log(solve2(program.trim()));
+  console.log(part2(program.trim()));
 }
