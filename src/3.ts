@@ -1,6 +1,3 @@
-import { loadString } from "./helpers/loadFile.ts";
-import { fileURLToPath } from "node:url";
-
 const countSquares = (i: number, j: number, g: string[]): number => {
   let x = 1, count = 0;
 
@@ -12,7 +9,7 @@ const countSquares = (i: number, j: number, g: string[]): number => {
   return count;
 }
 
-export function solve3(program: string): number {
+export function part1(program: string): number {
   const g = program.split('\n');
 
   let count = 0;
@@ -26,9 +23,4 @@ export function solve3(program: string): number {
   }
 
   return count;
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const program = process.argv[2] ?? await loadString('3');
-  console.log(solve3(program));
 }

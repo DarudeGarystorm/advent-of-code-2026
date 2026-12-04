@@ -1,12 +1,17 @@
 import { readFile } from 'node:fs/promises';
 
-const getData = (p: string) => readFile(`./input/${p}.txt`, 'utf8');
+export const getData = (day: number | string): Promise<string> =>
+  readFile(`./input/${day}.txt`, 'utf8');
 
 export async function loadIntsByLine(problem: string): Promise<number[]> {
-  const data = await getData(problem);
-  return data
-    .split('\n')
-    .map((s: string) => Number.parseInt(s, 10));
+  return parseInts(await getData(problem));
+}
+
+export function parseInts(input: string): number[] {
+  return input
+    .split(/\r?\n/)
+    .filter((line) => line.trim() !== '')
+    .map((line) => Number.parseInt(line, 10));
 }
 
 export function loadString(problem: string): Promise<string> {

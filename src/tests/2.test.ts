@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { part2, solve2 } from "../2.ts";
+import { part1, part2 } from "../2.ts";
 
 const part1Examples = [
   { input: "obbvb", expected: 16 },
@@ -20,7 +20,7 @@ const part2Examples = [
 
 part1Examples.forEach(({ input, expected }) => {
   test(`part 1: ${input} -> ${expected}`, () => {
-    assert.equal(solve2(input), expected);
+    assert.equal(part1(input), expected);
   });
 });
 
